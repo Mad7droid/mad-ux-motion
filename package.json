@@ -4,9 +4,11 @@
   "scripts": {
     "test": "node --test tests/playground.test.cjs",
     "check": "node --check examples/app.js && node --check examples/theme.js",
-    "preview": "python3 -m http.server 4173 --directory examples --bind 127.0.0.1"
+    "preview": "python3 -m http.server 4173 --directory examples --bind 127.0.0.1",
+    "test:browser": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "jsdom": "26.1.0"
   }
 }
