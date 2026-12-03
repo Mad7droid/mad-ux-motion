@@ -21,4 +21,4 @@ The 120–180ms band expresses a preference for fast functional UI. It is not a 
 
 ## Useful future work
 
-Add a small interactive fixture for interrupted overlays, reduced motion, and gesture cancellation once there is a maintained browser-test setup. Add framework-specific recipes only when a real integration needs them. Record behavioral evaluations across agents before claiming cross-agent compatibility. Prefer demonstrated fixes over accumulating rules.
+The playground now includes a broken/fixed interruption fixture and browser checks for reduced motion, focus return, and gesture cancellation. Add framework-specific recipes only when a real integration needs them. Record behavioral evaluations across agents before claiming cross-agent compatibility. Prefer demonstrated fixes over accumulating rules.

@@ -689,6 +689,43 @@
           </details>
         </article>
       </section>
+            <article class="example" id="example-interruption">
+          <div class="example-heading"><h2>Motion that survives interruption</h2></div>
+          <p>Open, close, then reopen before the exit finishes. The broken preview lets old cleanup hide the new state. The fixed preview cancels that cleanup.</p>
+          <div class="interruption-grid">
+            <section class="interruption-case" data-interruption="broken" aria-label="Broken · stale cleanup">
+              <h3>Broken · stale cleanup</h3>
+              <button data-toggle aria-expanded="false" aria-controls="panel-broken">Open preview</button>
+              <button data-replay>Replay open → close → reopen</button>
+              <div class="interruption-stage"><div id="panel-broken" class="interruption-panel" inert aria-hidden="true"><p>Project details</p><button>Preview action</button></div></div>
+              <p data-result role="status">Ready to replay.</p>
+            </section>
+            <section class="interruption-case" data-interruption="fixed" aria-label="Fixed · latest state wins">
+              <h3>Fixed · latest state wins</h3>
+              <button data-toggle aria-expanded="false" aria-controls="panel-fixed">Open preview</button>
+              <button data-replay>Replay open → close → reopen</button>
+              <div class="interruption-stage"><div id="panel-fixed" class="interruption-panel" inert aria-hidden="true"><p>Project details</p><button>Preview action</button></div></div>
+              <p data-result role="status">Ready to replay.</p>
+            </section>
+          </div>
+          <p>The replay uses a deliberately slow 600ms exit so the race is visible. Reduced motion removes travel; state still settles without transition events. These inline panels are not modal dialogs.</p>
+          <details class="recipe"><summary>State recipe · JavaScript</summary><div class="recipe-body">
+            <label for="interruption-code">Cancel pending cleanup before every state change</label>
+            <textarea id="interruption-code" class="code" readonly rows="12" spellcheck="false">let cleanup;
+function setOpen(open) {
+  clearTimeout(cleanup);
+  panel.inert = !open;
+  panel.setAttribute("aria-hidden", String(!open));
+  trigger.setAttribute("aria-expanded", String(open));
+  if (!open &amp;&amp; panel.contains(document.activeElement)) trigger.focus();
+  if (open) panel.hidden = false;
+  panel.classList.toggle("is-open", open);
+  if (!open) cleanup = setTimeout(() =&gt; { panel.hidden = true; }, exitDuration);
+}
+// Cancel cleanup on teardown too. CSS retargets from the current position.</textarea>
+            <button class="copy" data-copy="interruption-code">Copy JavaScript</button>
+          </div></details>
+        </article>
       <aside class="field-note">
         <div>
           <svg
@@ -732,7 +769,7 @@
         <span>Six interactions. No runtime dependencies.</span
         ><span>Try → tune → copy.</span>
       </footer>
-    </main>
+</main>
     <dialog id="settings-dialog" aria-labelledby="dialog-title">
       <form method="dialog">
         <div class="dialog-heading">

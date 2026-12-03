@@ -2,13 +2,13 @@
 
 [Open the live playground](https://mad7droid.github.io/mad-ux-motion/).
 
-Three sample pages demonstrate six interactions in settings, publishing, help, inbox, and workflow interfaces. Each example has a working preview, a configurable prompt for your coding agent, and a copyable CSS recipe. The prompts use the skill's name rather than a tool-specific command, so they can be pasted into either supported agent after installation.
+Three sample pages demonstrate six interactions and an interruption comparison in settings, publishing, help, inbox, and workflow interfaces. Each example has a working preview, a configurable prompt for your coding agent, and a copyable CSS recipe. The prompts use the skill's name rather than a tool-specific command, so they can be pasted into either supported agent after installation.
 
 | Page | Examples | What to try |
 | --- | --- | --- |
 | [Feedback](../examples/index.html) | Press feedback, status toast | Hold a press; show, dismiss, and immediately show the toast again |
 | [Surfaces](../examples/surfaces.html) | Native dialog, disclosure | Use Tab and Escape; rapidly toggle the disclosure |
-| [Gestures](../examples/gestures.html) | Drag-to-dismiss, reversible movement | Drag a short distance, drag past the threshold, cancel, or reverse mid-transition |
+| [Gestures](../examples/gestures.html) | Drag-to-dismiss, reversible movement | Drag a short distance, drag past the threshold, cancel, reverse mid-transition, or replay the broken/fixed cleanup race |
 
 ## Appearance
 
@@ -46,6 +46,8 @@ Development-only test dependencies are separate from the buildless examples:
 npm ci --ignore-scripts
 npm run check
 npm test
+npx playwright install chromium firefox webkit
+npm run test:browser
 python3 scripts/validate.py
 ```
 
@@ -60,3 +62,19 @@ python3 scripts/publish_examples.py
 ```
 
 The publisher requires committed examples, publishes only that directory, and appends a snapshot to the existing Pages history. It works after squash merges and rejects a concurrent push rather than overwriting it. It uses the configured Git author identity; owner releases should use the Mad7droid identity in `AGENTS.md`. GitHub Pages must be configured to deploy from `gh-pages` at `/` (root). Deployment status is available under the repository's Actions tab. No credentials belong in the examples directory.
+
+## Interruption comparison
+
+On the Gestures page, replay open → close → reopen in the broken and fixed panels.
+Both deliberately use a slow 600ms transition to expose the race. Only the broken
+panel keeps the old exit cleanup, which hides a panel that was requested open.
+The fixed panel cancels pending cleanup before each state change and updates
+`inert`, focus, and semantic state immediately. Copy its JavaScript recipe beneath
+the comparison. These are inline teaching panels, not dialog implementations.
+
+The Playwright suite runs in Chromium, Firefox, and WebKit. It checks the cleanup
+race, native dialog Escape/focus return and reopening, toast reversal with live
+reduced motion, and real mouse pointer capture with injected cancellation followed
+by another drag. CI installs these engines and runs the suite. Cancellation is
+synthetic; physical touch scrolling and perceived smoothness still require manual
+hardware checks. Browser traces are retained locally on failure.

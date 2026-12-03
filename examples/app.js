@@ -124,7 +124,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
         throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(source.value);
       $("#copy-status").textContent =
-        `${button.dataset.copy.startsWith("prompt") ? "Prompt" : "CSS"} copied.`;
+        `${button.dataset.copy.startsWith("prompt") ? "Prompt" : button.dataset.copy === "interruption-code" ? "JavaScript" : "CSS"} copied.`;
       button.textContent = "Copied ✓";
     } catch {
       source.focus();
@@ -288,3 +288,55 @@ if (card) {
     status.textContent = "Try a short drag, then let go.";
   });
 }
+
+
+// Isolated teaching fixture: only the broken case intentionally retains stale cleanup.
+document.querySelectorAll("[data-interruption]").forEach((example) => {
+  const panel = example.querySelector(".interruption-panel");
+  const trigger = example.querySelector("[data-toggle]");
+  const replay = example.querySelector("[data-replay]");
+  const result = example.querySelector("[data-result]");
+  const timers = new Set();
+  let cleanup;
+  let replaying = false;
+  function later(callback, delay) {
+    const timer = setTimeout(() => { timers.delete(timer); callback(); }, delay);
+    timers.add(timer);
+    return timer;
+  }
+  function setOpen(open) {
+    if (example.dataset.interruption === "fixed") {
+      clearTimeout(cleanup);
+      timers.delete(cleanup);
+    }
+    if (!open && panel.contains(document.activeElement)) trigger.focus();
+    panel.inert = !open;
+    panel.setAttribute("aria-hidden", String(!open));
+    trigger.setAttribute("aria-expanded", String(open));
+    trigger.textContent = open ? "Close preview" : "Open preview";
+    if (open) panel.hidden = false;
+    panel.classList.toggle("is-open", open);
+    if (!open) cleanup = later(() => { panel.hidden = true; }, 600);
+  }
+  trigger.addEventListener("click", () => {
+    if (!replaying) setOpen(trigger.getAttribute("aria-expanded") !== "true");
+  });
+  replay.addEventListener("click", () => {
+    timers.forEach(clearTimeout);
+    timers.clear();
+    replaying = true;
+    trigger.disabled = replay.disabled = true;
+    result.textContent = "Replaying open → close → reopen…";
+    setOpen(true);
+    later(() => setOpen(false), 100);
+    later(() => setOpen(true), 200);
+    later(() => {
+      replaying = false;
+      trigger.disabled = replay.disabled = false;
+      result.textContent = panel.hidden
+        ? "Old cleanup hid the reopened panel. Requested: open; actual: hidden."
+        : "Reopened panel stays visible. Latest state wins.";
+    }, 850);
+  });
+  window.addEventListener("pagehide", () => timers.forEach(clearTimeout));
+});
