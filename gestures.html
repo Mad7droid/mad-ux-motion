@@ -11,6 +11,7 @@
     <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
+    <script src="failures.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to examples</a>
@@ -726,6 +727,55 @@ function setOpen(open) {
             <button class="copy" data-copy="interruption-code">Copy JavaScript</button>
           </div></details>
         </article>
+<article class="failure-example" id="example-scroll-drag">
+<h2>Let scrolling keep its axis</h2><p>On a touch screen, swipe vertically starting on either card. The broken card claims every axis; the fixed card leaves vertical scrolling to the browser. Drag horizontally to move either card.</p><div class="failure-grid"><section class="failure-case" data-scroll-drag="broken" aria-label="Broken">
+<h3>Broken</h3><div class="scroll-stage" tabindex="0" role="region" aria-label="broken scroll preview">
+<p>Scroll this preview ↓</p><div class="axis-card" data-axis-card>Drag sideways · scroll vertically</div>
+<div class="scroll-content"><p>Project notes</p><p>Keep vertical scrolling available when a card only needs horizontal dragging.</p><p>More notes below ↓</p><p>You reached the end.</p></div></div>
+<button data-axis-reset>Reset card and scroll</button><p data-axis-status role="status">Ready for a horizontal drag or vertical scroll.</p>
+</section><section class="failure-case" data-scroll-drag="fixed" aria-label="Fixed">
+<h3>Fixed</h3><div class="scroll-stage" tabindex="0" role="region" aria-label="fixed scroll preview">
+<p>Scroll this preview ↓</p><div class="axis-card" data-axis-card>Drag sideways · scroll vertically</div>
+<div class="scroll-content"><p>Project notes</p><p>Keep vertical scrolling available when a card only needs horizontal dragging.</p><p>More notes below ↓</p><p>You reached the end.</p></div></div>
+<button data-axis-reset>Reset card and scroll</button><p data-axis-status role="status">Ready for a horizontal drag or vertical scroll.</p>
+</section></div>
+<p>These contained previews isolate scroll behavior. A keyboard user can focus the scroll region and use arrow keys; Reset restores both scroll and card position. Browser touch emulation is useful evidence, but physical touch hardware still needs checking.</p><details class="recipe"><summary>State recipe · JavaScript &amp; CSS</summary><div class="recipe-body">
+<label for="recipe-scroll-drag">Fixed implementation</label><textarea id="recipe-scroll-drag" class="code" readonly rows="14" spellcheck="false">/* CSS: apply to the card inside a scrollable region. */
+.card { touch-action: pan-y; user-select: none; }
+
+// card, scrollRegion, resetButton and status are existing DOM elements.
+let pointer = null;
+let startX = 0;
+function settle() {
+  const old = pointer;
+  pointer = null;
+  card.style.transform = &quot;translateX(0)&quot;;
+  if (old !== null &amp;&amp; card.hasPointerCapture(old)) card.releasePointerCapture(old);
+}
+card.addEventListener(&quot;pointerdown&quot;, event =&gt; {
+  if (!event.isPrimary || event.button !== 0 || pointer !== null) return;
+  pointer = event.pointerId;
+  startX = event.clientX;
+  card.setPointerCapture(pointer);
+});
+card.addEventListener(&quot;pointermove&quot;, event =&gt; {
+  if (event.pointerId !== pointer) return;
+  const limit = scrollRegion.clientWidth * 0.3;
+  const x = Math.max(-limit, Math.min(limit, event.clientX - startX));
+  card.style.transform = `translateX(${x}px)`;
+});
+for (const type of [&quot;pointerup&quot;, &quot;pointercancel&quot;, &quot;lostpointercapture&quot;]) {
+  card.addEventListener(type, event =&gt; {
+    if (event.pointerId !== pointer) return;
+    settle();
+  });
+}
+resetButton.addEventListener(&quot;click&quot;, () =&gt; {
+  settle();
+  scrollRegion.scrollTo({ top: 0, behavior: &quot;instant&quot; });
+  status.textContent = &quot;Card and scroll position reset.&quot;;
+});</textarea><button class="copy" data-copy="recipe-scroll-drag">Copy recipe</button>
+</div></details></article>
       <aside class="field-note">
         <div>
           <svg

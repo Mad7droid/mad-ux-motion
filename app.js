@@ -124,7 +124,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
         throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(source.value);
       $("#copy-status").textContent =
-        `${button.dataset.copy.startsWith("prompt") ? "Prompt" : button.dataset.copy === "interruption-code" ? "JavaScript" : "CSS"} copied.`;
+        `${button.dataset.copy.startsWith("prompt") ? "Prompt" : button.dataset.copy === "interruption-code" || button.dataset.copy.startsWith("recipe-") ? "Recipe" : "CSS"} copied.`;
       button.textContent = "Copied ✓";
     } catch {
       source.focus();
