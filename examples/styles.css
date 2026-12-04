@@ -1641,3 +1641,27 @@ html[data-reduced="true"] .drag-card {
 #example-interruption { margin-top: 32px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; }
 #example-interruption h2 { font-size: 20px; margin: 0 0 12px; }
 #example-interruption > p { color: var(--secondary); line-height: 1.6; }
+
+.failure-example { margin-top: 32px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; }
+.failure-example h2 { font-size: 20px; margin: 0 0 12px; }
+.failure-example > p { color: var(--secondary); line-height: 1.6; }
+.failure-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.failure-case { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.failure-case h3 { margin-top: 0; }
+.failure-case > button { margin: 8px 0; }
+.failure-case [role="status"] { color: var(--secondary); line-height: 1.5; }
+.failure-option { display: block; margin-bottom: 12px; }
+.scroll-stage { height: 240px; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--line); border-radius: 8px; padding: 16px; background: var(--stage); }
+.scroll-content { min-height: 500px; display: flex; flex-direction: column; justify-content: space-between; color: var(--secondary); }
+.axis-card { padding: 24px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); user-select: none; touch-action: pan-y; cursor: grab; transition: transform var(--duration) var(--enter); }
+[data-scroll-drag="broken"] .axis-card { touch-action: none; }
+.axis-card.is-dragging { transition: none; cursor: grabbing; }
+.event-toast-stage { min-height: 140px; padding: 16px; border-radius: 8px; background: var(--stage); }
+.event-toast { padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); opacity: 0; transition: opacity var(--exit-duration) var(--exit); }
+.event-toast strong { display: block; margin-bottom: 8px; }
+.event-toast.is-visible { opacity: 1; transition-duration: var(--duration); transition-timing-function: var(--enter); }
+.no-animation .event-toast { transition: none; }
+html[data-reduced="true"] .axis-card, html[data-reduced="true"] .event-toast { transition: none; }
+@media (prefers-reduced-motion: reduce) { .axis-card, .event-toast { transition: none; } }
+@media (max-width: 700px) { .failure-grid { grid-template-columns: 1fr; } }
+.failure-option input { display: inline-block; width: auto; margin: 0 6px 0 0; }

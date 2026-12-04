@@ -2,7 +2,7 @@
 
 [Open the live playground](https://mad7droid.github.io/mad-ux-motion/).
 
-Three sample pages demonstrate six interactions and an interruption comparison in settings, publishing, help, inbox, and workflow interfaces. Each example has a working preview, a configurable prompt for your coding agent, and a copyable CSS recipe. The prompts use the skill's name rather than a tool-specific command, so they can be pasted into either supported agent after installation.
+Three sample pages demonstrate six interactions and three broken/fixed comparisons in settings, publishing, help, inbox, and workflow interfaces. Each example has a working preview, a configurable prompt for your coding agent, and a copyable CSS recipe. The prompts use the skill's name rather than a tool-specific command, so they can be pasted into either supported agent after installation.
 
 | Page | Examples | What to try |
 | --- | --- | --- |
@@ -78,3 +78,26 @@ reduced motion, and real mouse pointer capture with injected cancellation follow
 by another drag. CI installs these engines and runs the suite. Cancellation is
 synthetic; physical touch scrolling and perceived smoothness still require manual
 hardware checks. Browser traces are retained locally on failure.
+
+## Scroll ownership and missing events
+
+Feedback now includes a toast comparison with animation disabled by default. Show
+and dismiss each toast: the broken implementation waits indefinitely for an opacity
+`transitionend`, leaving an invisible dismiss control focusable. The fixed version
+returns focus and updates `inert`, visibility semantics, and status immediately.
+Enable animation to compare normal completion; change the system preference during
+an exit to check that state still completes. The deliberately broken behavior is
+confined to the labeled teaching preview.
+
+Gestures also includes two vertically scrollable regions with horizontal drag cards.
+The broken card uses `touch-action: none`; the fixed card uses `pan-y`, pointer
+capture, and cancellation cleanup. Both offer keyboard scrolling and a reset button.
+Each comparison includes a copyable state recipe. The regular motion controls apply
+to these previews except for the explicitly fixed 600ms interruption replay.
+
+Browser checks cover missing-event state/focus completion, live reduced motion,
+keyboard scrolling, reset, and touch-action values in all three engines. A separate
+Chromium CDP test injects native touch input and verifies that a vertical swipe
+starting on the fixed card scrolls its container while the broken card blocks it.
+That test is explicitly skipped in Firefox and WebKit because the injection API is
+Chromium-specific. This does not establish physical-device touch behavior.
