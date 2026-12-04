@@ -11,6 +11,7 @@
     <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
+    <script src="failures.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to examples</a>
@@ -660,6 +661,37 @@
           </details>
         </article>
       </section>
+<article class="failure-example" id="example-event-toast">
+<h2>State must survive a missing transition event</h2><p>Turn on “Disable animation” and show, then dismiss each notification. The broken version waits for transitionend to finish closing. The fixed version updates state and keyboard access immediately.</p><div class="failure-grid"><section class="failure-case" data-event-toast="broken" aria-label="Broken">
+<h3>Broken</h3><label class="failure-option"><input type="checkbox" data-disable-animation checked> Disable animation</label>
+<button data-event-show>Show notification</button>
+<div class="event-toast-stage"><div class="event-toast" id="event-toast-broken" hidden inert aria-hidden="true"><strong>Draft saved</strong><button data-event-close>Dismiss notification</button></div></div>
+<p data-event-status role="status">Closed · no notification controls in the tab order.</p>
+</section><section class="failure-case" data-event-toast="fixed" aria-label="Fixed">
+<h3>Fixed</h3><label class="failure-option"><input type="checkbox" data-disable-animation checked> Disable animation</label>
+<button data-event-show>Show notification</button>
+<div class="event-toast-stage"><div class="event-toast" id="event-toast-fixed" hidden inert aria-hidden="true"><strong>Draft saved</strong><button data-event-close>Dismiss notification</button></div></div>
+<p data-event-status role="status">Closed · no notification controls in the tab order.</p>
+</section></div>
+<p>The broken preview deliberately retains its dismiss control in the tab order when an event never arrives. Reset it with Show notification, or use the fixed preview. The animation checkbox is a test control; the system reduced-motion preference is always honored.</p><details class="recipe"><summary>State recipe · JavaScript &amp; CSS</summary><div class="recipe-body">
+<label for="recipe-event-toast">Fixed implementation</label><textarea id="recipe-event-toast" class="code" readonly rows="14" spellcheck="false">/* Start with an opacity:0, inert, aria-hidden=&quot;true&quot; toast.
+   Keep it mounted; closed controls remain outside keyboard navigation. */
+.toast { opacity: 0; transition: opacity 120ms ease-in; }
+.toast.is-visible { opacity: 1; transition: opacity 160ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+// toast, trigger, closeButton and status are existing DOM elements.
+function setOpen(open) {
+  if (!open &amp;&amp; toast.contains(document.activeElement)) trigger.focus();
+  toast.inert = !open;
+  toast.setAttribute(&quot;aria-hidden&quot;, String(!open));
+  toast.classList.toggle(&quot;is-visible&quot;, open);
+  // State completes even if no transition event ever fires.
+  status.textContent = open ? &quot;Draft saved.&quot; : &quot;Notification dismissed.&quot;;
+}
+trigger.addEventListener(&quot;click&quot;, () =&gt; setOpen(true));
+closeButton.addEventListener(&quot;click&quot;, () =&gt; setOpen(false));</textarea><button class="copy" data-copy="recipe-event-toast">Copy recipe</button>
+</div></details></article>
       <aside class="field-note">
         <div>
           <svg
