@@ -77,7 +77,7 @@ Run it locally with `python3 -m http.server 4173 --directory examples`, then ope
 
 - [Usage and example prompts](docs/usage.md)
 - [Design choices and improvements](docs/design.md)
-- [Behavioral evaluation scenarios](docs/evaluation.md)
+- [Behavioral evaluation scenarios](docs/evaluation.md) · [Paired evaluation kit](evaluations/README.md)
 - [Skill instructions](skills/ux-motion/SKILL.md)
 - [Advanced reference and platform sources](skills/ux-motion/REFERENCE.md)
 - [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

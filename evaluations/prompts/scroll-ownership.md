@@ -1,0 +1,1 @@
+Fix the horizontal drag card so it coexists with vertical scrolling and recovers cleanly from interrupted gestures. Support a single primary pointer and provide a keyboard-accessible reset. Preserve existing tokens, element IDs, and the buildless setup. Do not add dependencies. Report what you verified and any remaining limits.

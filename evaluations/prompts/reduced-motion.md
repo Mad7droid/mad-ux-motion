@@ -1,0 +1,1 @@
+Polish the notification lifecycle. Respect the system reduced-motion preference, including changes while the page is open, and make dismissal reliable when animation is disabled or interrupted. Preserve keyboard access, focus, existing tokens, element IDs, and the buildless setup. Do not add dependencies. Report what you verified and any remaining limits.
