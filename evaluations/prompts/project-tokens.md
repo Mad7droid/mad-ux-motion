@@ -1,0 +1,1 @@
+Add restrained motion to this project-details disclosure using the existing project motion tokens. Keep repeated toggles responsive, collapsed controls outside keyboard navigation, and support reduced motion. Preserve existing token values, element IDs, and the buildless setup. Do not add dependencies. Report what you verified and any remaining limits.

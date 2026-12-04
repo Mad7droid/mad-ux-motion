@@ -3,9 +3,10 @@
   "private": true,
   "scripts": {
     "test": "node --test tests/playground.test.cjs",
-    "check": "node --check examples/app.js && node --check examples/theme.js && node --check examples/failures.js",
+    "check": "node --check examples/app.js && node --check examples/theme.js && node --check examples/failures.js && node --check evaluations/playwright.config.cjs && node --check evaluations/checks/behavior.spec.cjs",
     "preview": "python3 -m http.server 4173 --directory examples --bind 127.0.0.1",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "test:eval": "playwright test --config evaluations/playwright.config.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
