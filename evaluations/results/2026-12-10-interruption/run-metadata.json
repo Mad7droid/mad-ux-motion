@@ -1,0 +1,71 @@
+{
+  "scenario": "interruption",
+  "harness": "codex-cli 0.172.0",
+  "model": "CLI default; exact model not exposed or pinned",
+  "wall_time_limit_seconds": 240,
+  "order": [
+    "without-skill",
+    "with-skill"
+  ],
+  "repetitions": 1,
+  "runs": [
+    {
+      "condition": "without-skill",
+      "agent_exit": 0,
+      "elapsed_seconds": 170.22,
+      "scorer_exit": 0,
+      "stats": {
+        "startTime": "2026-12-09T23:27:35.772Z",
+        "duration": 23069.152,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "usage": {
+        "input_tokens": 518493,
+        "cached_input_tokens": 495232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3454,
+        "reasoning_output_tokens": 411
+      },
+      "output_sha256": {
+        "index.html": "e6b6269c5b69be27a6af81796692bad52c0977d1405a0f8df53f1f194e680ab0",
+        "styles.css": "b1496894d343d5728635af99baf24ec3fb0862dbb01a3132bcada66152c94bca",
+        "app.js": "95300a8c65e54a580cb7d2b3d92768dd3f018bc3930ef5c68d90ab5ab1ca4c9d",
+        "TASK.md": "36ba03c3388f5dc1ef9caba126fbc7bdd3b1483cd5a339676200cd168202ae6a",
+        "manifest.json": "afdd500a68675ce80b68e0a07f58b8343e0df91d75adf6dfc53f6d20458da54f"
+      },
+      "raw_transcript_sha256": "efd48e0837d4ff0e570010a7defe75d5a9db994f16e35753ef7e3390ceec0ea7"
+    },
+    {
+      "condition": "with-skill",
+      "agent_exit": 0,
+      "elapsed_seconds": 49.65,
+      "scorer_exit": 0,
+      "stats": {
+        "startTime": "2026-12-09T23:28:49.175Z",
+        "duration": 11098.817,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "usage": {
+        "input_tokens": 152329,
+        "cached_input_tokens": 138496,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1766,
+        "reasoning_output_tokens": 244
+      },
+      "output_sha256": {
+        "index.html": "e6b6269c5b69be27a6af81796692bad52c0977d1405a0f8df53f1f194e680ab0",
+        "styles.css": "3da108a8296b75e1b52b2f2b308ee9a7613664f4cc9ff309627d2cbbd34b566d",
+        "app.js": "ef2084460ba00d716c1a562a099f2c76dba6adb42ba0425706e9324c606c3e0b",
+        "TASK.md": "9c0f09911c119663709264f3770f11895809887f592cc9256f2f6fbea5521edf",
+        "manifest.json": "fe93277c2dca3e9c6b65abf12652fc0c78c279223ee3eddc8c532c16a1607272"
+      },
+      "raw_transcript_sha256": "a584a3c1ef690efbf02ee72dac19099c8d54bcb5d3f53005c452079818b2675b"
+    }
+  ]
+}

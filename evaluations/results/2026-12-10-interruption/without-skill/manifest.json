@@ -1,0 +1,13 @@
+{
+  "scenario": "interruption",
+  "condition": "without-skill",
+  "source_commit": "fc014dad8be3af5e42b921dbb184081527afd515",
+  "starter_sha256": {
+    "app.js": "de9b1776739ceb29b5824cb67301d67a6a2859916a9b745174da475f0e52909f",
+    "index.html": "e6b6269c5b69be27a6af81796692bad52c0977d1405a0f8df53f1f194e680ab0",
+    "styles.css": "2289daf529e84fae542ef227bbc5fea58903938107e3c9bac2fa5a56f963df4d"
+  },
+  "prompt_sha256": "36ba03c3388f5dc1ef9caba126fbc7bdd3b1483cd5a339676200cd168202ae6a",
+  "task_sha256": "36ba03c3388f5dc1ef9caba126fbc7bdd3b1483cd5a339676200cd168202ae6a",
+  "skill_sha256": {}
+}

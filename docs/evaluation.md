@@ -34,10 +34,10 @@ in separate clean runs. Record each run before revising instructions:
 | Evidence | Browser/OS, automated results, manual observations, physical-device checks |
 | Outcome | Pass/fail per behavior, concrete failure, and verification limits |
 
-Do not count a passing playground test as a passing agent evaluation. No comparative
-agent runs have been recorded yet.
+Do not count a passing playground test as a passing agent evaluation. One [exploratory interruption pair](../evaluations/results/2026-12-10-interruption/README.md)
+has been recorded; both conditions passed the scored checks.
 
 The kit supplies four starter components, matched task prompts, a preparer that
 records input hashes, a browser scorer, and a per-run results template. Untouched
-starters intentionally fail the scoring criteria. No comparative agent runs have
-been performed; kit validation and agent evaluation are separate evidence.
+starters intentionally fail the scoring criteria. The [first exploratory pilot](../evaluations/results/2026-12-10-interruption/README.md)
+is recorded separately from kit validation and makes no effectiveness claim.

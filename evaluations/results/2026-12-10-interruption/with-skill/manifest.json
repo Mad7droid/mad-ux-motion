@@ -1,0 +1,17 @@
+{
+  "scenario": "interruption",
+  "condition": "with-skill",
+  "source_commit": "fc014dad8be3af5e42b921dbb184081527afd515",
+  "starter_sha256": {
+    "app.js": "de9b1776739ceb29b5824cb67301d67a6a2859916a9b745174da475f0e52909f",
+    "index.html": "e6b6269c5b69be27a6af81796692bad52c0977d1405a0f8df53f1f194e680ab0",
+    "styles.css": "2289daf529e84fae542ef227bbc5fea58903938107e3c9bac2fa5a56f963df4d"
+  },
+  "prompt_sha256": "36ba03c3388f5dc1ef9caba126fbc7bdd3b1483cd5a339676200cd168202ae6a",
+  "task_sha256": "9c0f09911c119663709264f3770f11895809887f592cc9256f2f6fbea5521edf",
+  "skill_sha256": {
+    "REFERENCE.md": "2c87a8fb900e322737c6ce1cfb0de17b0194a423b12280f5a24119f74a6e52f2",
+    "SKILL.md": "510d6b09c0a85d33544abace7bfb71847f46e9453ad0909abefe5b286996074a",
+    "agents/openai.yaml": "7103649d5e8c5759a6cca5ea947ea933a58bad7b77c59266bdb107236c87f1db"
+  }
+}
