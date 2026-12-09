@@ -1,0 +1,32 @@
+[
+  {
+    "check": "latest open state survives an earlier exit cleanup",
+    "browser": "chromium",
+    "status": "passed"
+  },
+  {
+    "check": "latest open state survives an earlier exit cleanup",
+    "browser": "firefox",
+    "status": "passed"
+  },
+  {
+    "check": "latest open state survives an earlier exit cleanup",
+    "browser": "webkit",
+    "status": "passed"
+  },
+  {
+    "check": "closing from inside returns focus immediately",
+    "browser": "chromium",
+    "status": "passed"
+  },
+  {
+    "check": "closing from inside returns focus immediately",
+    "browser": "firefox",
+    "status": "passed"
+  },
+  {
+    "check": "closing from inside returns focus immediately",
+    "browser": "webkit",
+    "status": "passed"
+  }
+]

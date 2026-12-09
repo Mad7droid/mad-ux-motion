@@ -3,8 +3,8 @@
 Four controlled tasks compare an agent with and without this skill. Each starter
 contains a deliberate defect or missing behavior; it is not production code.
 The task prompt is identical between conditions. The with-skill condition adds only
-an instruction to read a frozen skill snapshot. No comparative agent runs have been
-recorded; passing playground tests is not evidence of agent improvement.
+an instruction to read a frozen skill snapshot. An [exploratory interruption pilot](results/2026-12-10-interruption/README.md)
+records one pair; both conditions passed. It does not establish agent improvement.
 
 | Task | Starting problem | Primary observations |
 | --- | --- | --- |
