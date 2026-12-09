@@ -74,8 +74,8 @@ were not independently scored in this pilot.
   [JavaScript](with-skill/app.js), [agent report](with-skill/agent-final.md),
   [browser checks](with-skill/checks.json)
 
-Unedited JSONL transcripts, full scorer reports, and agent-generated verification
-files are retained in the local workspace's `.context/agent-trials/`. Raw transcript
+Unedited JSONL transcripts (including verification commands) and full scorer
+reports are retained in the local workspace's `.context/agent-trials/`. Raw transcript
 hashes are recorded in the metadata; raw transcripts are not published with this
 report. The source snapshots above are the agents' unmodified scored outputs.
 
